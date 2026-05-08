@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Why So Cerious? — Cape Town's first cereal café at 263 Long Street. 30+ imported cereals, Ice Cream Burgers & house-baked treats. 100% Halaal. Open daily 8am–11pm.">
+  <title>Why So Cerious? · Cape Town's Cereal Café</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700;1,9..144,900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       WHY SO CERIOUS? · Premium Cereal Café Website
+       Aesthetic : Editorial South African Sunshine
+       Display   : Fraunces (italic serif, personality-rich)
+       Body      : Plus Jakarta Sans
+       Accent    : Caveat (handwritten moments)
+       Palette   : Warm cream · Golden yellow · Hot pink · Deep navy
+       ============================================================ */
+
+    :root {
+      --cream:   #FFF8ED;
+      --cream2:  #FFF0D6;
+      --cream3:  #FFE8BE;
+      --yellow:  #FFC926;
+      --yellow2: #FFE07A;
+      --yellow3: #FFF3C4;
+      --pink:    #FF3D6B;
+      --pink2:   #FF7090;
+      --pink3:   #FFE0E9;
+      --teal:    #00B4BC;
+      --navy:    #1A1730;
+      --navy2:   #2A2645;
+      --text:    #1A1730;
+      --text2:   #7A7490;
+      --text3:   #B0ACCA;
+      --border:  rgba(26,23,48,.1);
+      --Fd:      'Fraunces', Georgia, serif;
+      --Fb:      'Plus Jakarta Sans', system-ui, sans-serif;
+      --Fh:      'Caveat', cursive;
+      --ease:    cubic-bezier(.16,1,.3,1);
+      --W:       1280px;
+      --pad:     clamp(20px,5vw,80px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-font-smoothing: antialiased; }
+    body { background: var(--cream); color: var(--text); font-family: var(--Fb); font-weight: 400; line-height: 1.65; overflow-x: hidden; }
+    body.menu-open { overflow: hidden; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    ul { list-style: none; }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid rgba(0,180,188,.75);
+      outline-offset: 4px;
+    }
+
+    .wrap { width: 100%; max-width: var(--W); margin-inline: auto; padding-inline: var(--pad); }
+
+    .skip-link {
+      position: fixed; top: 12px; left: 12px; z-index: 900;
+      transform: translateY(-140%);
+      background: var(--navy); color: #fff; border-radius: 100px;
+      padding: 10px 16px; font-size: .82rem; font-weight: 700;
+      box-shadow: 0 8px 24px rgba(26,23,48,.2);
+      transition: transform .2s var(--ease);
+    }
+    .skip-link:focus-visible { transform: none; }
+
+    /* ── Scroll reveal ──────────────────────────────────── */
+    .sr { opacity: 0; transform: translateY(32px); transition: opacity .75s var(--ease), transform .75s var(--ease); }
+    .sr.in { opacity: 1; transform: none; }
+
+    /* ── Eyebrow label ──────────────────────────────────── */
+    .ey {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--Fb); font-size: .68rem; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase; color: var(--pink);
+      margin-bottom: 14px;
+    }
+    .ey::before { content: ''; width: 18px; height: 1.5px; background: var(--pink); flex-shrink: 0; }
+
+    /* ── C brand signature ──────────────────────────────── */
+    .cs { color: var(--pink); font-style: italic; }
+
+    /* ── Buttons ────────────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-family: var(--Fb); font-size: .88rem; font-weight: 700;
+      padding: 14px 30px; border-radius: 100px; border: 2px solid transparent;
+      transition: transform .22s var(--ease), box-shadow .22s, background .2s, color .2s;
+      white-space: nowrap; cursor: pointer;
+    }
+    .btn-pk { background: var(--pink); color: #fff; border-color: var(--pink); box-shadow: 0 6px 20px rgba(255,61,107,.28); }
+    .btn-pk:hover { background: #ff1f55; transform: translateY(-3px); box-shadow: 0 12px 28px rgba(255,61,107,.38); }
+    .btn-yw { background: var(--yellow); color: var(--navy); border-color: var(--yellow); box-shadow: 0 6px 18px rgba(255,201,38,.3); }
+    .btn-yw:hover { background: #e6b420; transform: translateY(-3px); box-shadow: 0 12px 28px rgba(255,201,38,.4); }
+    .btn-ol { background: transparent; color: var(--navy); border-color: var(--navy); }
+    .btn-ol:hover { background: var(--navy); color: #fff; transform: translateY(-3px); }
+    .btn-lg { padding: 17px 40px; font-size: .96rem; }
+
+    /* ════════════════════════════════════════════════════
+       NAV
+    ════════════════════════════════════════════════════ */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 600;
+      padding: 18px 0;
+      border-bottom: 1px solid transparent;
+      transition: background .35s, backdrop-filter .35s, border-color .35s, padding .3s;
+    }
+    #nav.stuck {
+      padding: 12px 0;
+      background: rgba(255,248,237,.95);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom-color: rgba(255,201,38,.4);
+      box-shadow: 0 2px 20px rgba(26,23,48,.06);
+    }
+    .ni { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .nl {
+      font-family: var(--Fd); font-size: 1.45rem; font-weight: 900;
+      letter-spacing: -.01em; color: var(--navy);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .navl { display: flex; align-items: center; gap: 4px; }
+    .navl a {
+      font-size: .82rem; font-weight: 600; color: var(--text2);
+      padding: 7px 14px; border-radius: 30px;
+      transition: color .2s, background .2s;
+    }
+    .navl a:hover { color: var(--navy); background: var(--yellow3); }
+
+    /* Hamburger */
+    .ham { display: none; flex-direction: column; gap: 5px; width: 26px; padding: 3px 0; }
+    .ham span { display: block; width: 100%; height: 1.5px; background: var(--navy); transition: transform .3s var(--ease), opacity .25s, width .25s; }
+    .ham.on span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .ham.on span:nth-child(2) { opacity: 0; width: 0; }
+    .ham.on span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mnav {
+      display: none;
+      position: fixed; top: 66px; left: 0; right: 0;
+      background: rgba(255,248,237,.98); backdrop-filter: blur(22px);
+      border-bottom: 2px solid var(--yellow);
+      padding: 20px var(--pad) 28px; z-index: 590;
+      opacity: 0; visibility: hidden; transform: translateY(-8px); pointer-events: none;
+      transition: opacity .3s var(--ease), transform .35s var(--ease), visibility 0s linear .35s;
+    }
+    .mnav.on { opacity: 1; visibility: visible; transform: none; pointer-events: all; transition-delay: 0s; }
+    .mnav a {
+      display: block; padding: 14px 0;
+      font-size: 1rem; font-weight: 600; color: var(--text2);
+      border-bottom: 1px solid var(--border);
+      transition: color .2s, padding-left .2s;
+    }
+    .mnav a:hover { color: var(--pink); padding-left: 6px; }
+    .mnav a:last-of-type { border: none; }
+    .mnav .btn { margin-top: 18px; }
+
+    /* ════════════════════════════════════════════════════
+       HERO — Asymmetric editorial split
+    ════════════════════════════════════════════════════ */
+    #hero {
+      min-height: 100svh; padding-top: 78px;
+      display: flex; align-items: center;
+      background: var(--cream); overflow: hidden; position: relative;
+    }
+    #hero::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background-image: radial-gradient(circle, rgba(255,201,38,.22) 1px, transparent 1px);
+      background-size: 34px 34px;
+    }
+
+    .hgrid {
+      display: grid; grid-template-columns: 52fr 48fr;
+      gap: 0; min-height: calc(100svh - 78px);
+      align-items: center; position: relative; z-index: 1;
+    }
+
+    .hl { padding: 80px 48px 80px 0; }
+
+    .hkicker {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: var(--yellow3); border: 2px solid var(--yellow);
+      border-radius: 100px; padding: 6px 16px;
+      font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--navy); margin-bottom: 28px;
+    }
+    .hkicker .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pink); animation: pulse 1.8s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.5)} }
+
+    h1.hh {
+      font-family: var(--Fd);
+      font-size: clamp(4rem, 8.8vw, 8rem);
+      font-weight: 900; line-height: .93; letter-spacing: -.035em;
+      color: var(--navy); margin-bottom: 26px;
+    }
+    h1.hh em { font-style: italic; color: var(--pink); display: block; }
+    h1.hh .qm { color: var(--yellow); }
+
+    .hsub { font-size: 1.05rem; color: var(--text2); line-height: 1.78; max-width: 420px; margin-bottom: 40px; }
+
+    .hbtns { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+
+    .hnote {
+      display: flex; align-items: center; gap: 10px; margin-top: 22px;
+      font-size: .78rem; color: var(--text2); flex-wrap: wrap;
+    }
+    .hnote .hal {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--navy); color: #fff; border-radius: 100px;
+      padding: 4px 12px; font-size: .65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    }
+
+    /* Right image panel */
+    .hr { position: relative; height: calc(100svh - 78px); }
+    .hframe {
+      height: 100%; width: 100%; position: relative; overflow: hidden;
+    }
+    .hframe img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 9s ease; }
+    #hero.loaded .hframe img { transform: scale(1.04); }
+    .hframe::before {
+      content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 90px;
+      background: linear-gradient(to right, var(--cream), transparent); z-index: 2;
+    }
+    .hframe::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 40%;
+      background: linear-gradient(to top, rgba(255,248,237,.6), transparent); z-index: 2;
+    }
+
+    /* Floating badges */
+    .hbadge {
+      position: absolute; z-index: 4;
+      background: rgba(255,255,255,.9); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,.95); border-radius: 16px;
+      padding: 14px 20px; box-shadow: 0 8px 32px rgba(26,23,48,.12);
+    }
+    .hb1 { top: 22%; right: -28px; animation: fb1 5s ease-in-out infinite; }
+    .hb2 { bottom: 24%; left: 4px; animation: fb2 6s ease-in-out infinite; }
+    @keyframes fb1 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    @keyframes fb2 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(9px)} }
+    .hb-lbl { font-size: .6rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--text2); margin-bottom: 3px; }
+    .hb-val { font-family: var(--Fd); font-size: 1.05rem; font-weight: 900; color: var(--navy); line-height: 1.2; }
+    .hb-sub { font-size: .68rem; font-weight: 600; color: #22c55e; margin-top: 3px; display: flex; align-items: center; gap: 4px; }
+    .hb-sub::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #22c55e; }
+
+    /* ════════════════════════════════════════════════════
+       TICKER
+    ════════════════════════════════════════════════════ */
+    .ticker {
+      background: var(--yellow); overflow: hidden; white-space: nowrap;
+      padding: 14px 0; border-top: 2px solid rgba(26,23,48,.1); border-bottom: 2px solid rgba(26,23,48,.1);
+    }
+    .ttrack { display: inline-flex; animation: tk 32s linear infinite; }
+    .ttrack:hover { animation-play-state: paused; }
+    .titem {
+      display: inline-flex; align-items: center; gap: 20px;
+      font-size: .72rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase;
+      color: rgba(26,23,48,.7); padding: 0 28px;
+    }
+    .tstar { color: var(--pink); }
+    @keyframes tk { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ════════════════════════════════════════════════════
+       STATS
+    ════════════════════════════════════════════════════ */
+    #stats { padding: 72px 0; background: var(--cream); border-bottom: 1px solid rgba(255,201,38,.3); }
+    .sgrid {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
+    }
+    .sitem { background: var(--cream); padding: 40px 32px; text-align: center; transition: background .3s; }
+    .sitem:hover { background: var(--yellow3); }
+    .sn { font-family: var(--Fd); font-size: clamp(2.5rem,4vw,3.8rem); font-weight: 900; letter-spacing: -.05em; line-height: 1; margin-bottom: 8px; }
+    .sn .suf { color: var(--pink); }
+    .sl { font-size: .82rem; color: var(--text2); font-weight: 500; }
+
+    /* ════════════════════════════════════════════════════
+       STORY
+    ════════════════════════════════════════════════════ */
+    #story { padding: 120px 0; background: var(--cream); }
+    .stgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 88px; align-items: center; }
+
+    .stimg { position: relative; }
+    .stimg img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 28px; box-shadow: 24px 24px 0 var(--yellow); }
+    .ststicker {
+      position: absolute; top: -20px; right: -16px;
+      width: 96px; height: 96px; border-radius: 50%;
+      background: var(--pink); color: #fff;
+      display: flex; align-items: center; justify-content: center; flex-direction: column;
+      text-align: center; padding: 12px;
+      box-shadow: 0 8px 24px rgba(255,61,107,.35);
+      animation: rotS 12s linear infinite;
+    }
+    @keyframes rotS { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+    .ststicker big { font-size: 1.5rem; display: block; margin-bottom: 2px; }
+    .ststicker span { font-size: .48rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; line-height: 1.4; display: block; }
+
+    .sttext h2 { font-family: var(--Fd); font-size: clamp(2.2rem,4vw,3.4rem); font-weight: 900; line-height: 1.06; letter-spacing: -.03em; margin-bottom: 24px; }
+    .sttext p { font-size: .95rem; color: var(--text2); line-height: 1.82; margin-bottom: 20px; }
+    .sttext strong { color: var(--navy); font-weight: 700; }
+    .stquote {
+      margin-top: 32px; padding: 22px 24px;
+      background: var(--yellow3); border-left: 4px solid var(--yellow); border-radius: 0 16px 16px 0;
+    }
+    .stquote p { font-family: var(--Fh); font-size: 1.3rem; color: var(--navy); line-height: 1.5; margin: 0 0 8px; }
+    .stquote cite { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text2); font-style: normal; }
+
+    /* ════════════════════════════════════════════════════
+       WHY DIFFERENT — dark section
+    ════════════════════════════════════════════════════ */
+    #why {
+      padding: 104px 0; background: var(--navy);
+      clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%);
+      margin-block: -48px; position: relative; z-index: 2;
+    }
+    .whyh { font-family: var(--Fd); font-size: clamp(2.2rem,4.5vw,3.8rem); font-weight: 900; color: #fff; letter-spacing: -.03em; text-align: center; margin-bottom: 72px; }
+    .whyh em { font-style: italic; color: var(--yellow); }
+    .wgrid { display: grid; grid-template-columns: repeat(4,1fr); gap: 28px; }
+    .wcard {
+      padding: 36px 28px; border: 1px solid rgba(255,255,255,.08); border-radius: 20px;
+      position: relative; overflow: hidden;
+      transition: border-color .3s, transform .3s var(--ease);
+    }
+    .wcard:hover { border-color: rgba(255,201,38,.3); transform: translateY(-7px); }
+    .wcard::after {
+      content: ''; position: absolute; inset: 0; opacity: 0;
+      background: linear-gradient(135deg, rgba(255,201,38,.07), transparent);
+      transition: opacity .3s;
+    }
+    .wcard:hover::after { opacity: 1; }
+    .wico {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: rgba(255,201,38,.1); border: 1px solid rgba(255,201,38,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 22px;
+    }
+    .wcard h3 { font-family: var(--Fd); font-size: 1.2rem; font-weight: 700; color: #fff; letter-spacing: -.01em; margin-bottom: 10px; }
+    .wcard p { font-size: .85rem; color: rgba(255,255,255,.5); line-height: 1.72; }
+
+    /* ════════════════════════════════════════════════════
+       MENU
+    ════════════════════════════════════════════════════ */
+    #menu { padding: 128px 0 80px; background: var(--cream); }
+    .mhdr { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: 60px; }
+    .mhdr h2 { font-family: var(--Fd); font-size: clamp(2.4rem,4.5vw,4rem); font-weight: 900; letter-spacing: -.03em; line-height: 1.04; }
+    .mhdr .lead { font-size: 1rem; color: var(--text2); line-height: 1.75; align-self: end; }
+    .mgrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .mcard {
+      background: #fff; border-radius: 24px; overflow: hidden;
+      border: 1px solid rgba(26,23,48,.07); box-shadow: 0 4px 20px rgba(26,23,48,.05);
+      transition: transform .3s var(--ease), box-shadow .3s; position: relative;
+    }
+    .mcard:hover { transform: translateY(-9px); box-shadow: 0 22px 50px rgba(26,23,48,.12); }
+    .mcard.star::before {
+      content: '⭐ Top Pick'; position: absolute; top: 14px; left: 14px; z-index: 3;
+      background: var(--pink); color: #fff;
+      font-size: .58rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 100px;
+    }
+    .mimg { width: 100%; aspect-ratio: 4/3; overflow: hidden; position: relative; }
+    .mimg img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+    .mcard:hover .mimg img { transform: scale(1.06); }
+    .mimg-ov { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,23,48,.38), transparent 50%); }
+    .mbody { padding: 22px 24px 26px; }
+    .mcat { font-size: .6rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--pink); margin-bottom: 8px; }
+    .mname { font-family: var(--Fd); font-size: 1.4rem; font-weight: 700; color: var(--navy); letter-spacing: -.01em; margin-bottom: 8px; line-height: 1.2; }
+    .mdesc { font-size: .85rem; color: var(--text2); line-height: 1.65; margin-bottom: 18px; }
+    .mfoot { display: flex; align-items: center; justify-content: space-between; }
+    .mprice { font-family: var(--Fd); font-size: 1.6rem; font-weight: 900; color: var(--pink); }
+
+    /* ════════════════════════════════════════════════════
+       FEATURE — Ice Cream Burger
+    ════════════════════════════════════════════════════ */
+    #feature { margin-top: 24px; overflow: hidden; }
+    .fwrap { display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; align-items: stretch; }
+    .fimg { position: relative; overflow: hidden; }
+    .fimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .fimg::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 80px; background: linear-gradient(to left, var(--navy), transparent); }
+    .ftext {
+      background: var(--navy); padding: 80px 64px 80px 56px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .ftext .ey { color: var(--yellow); margin-bottom: 14px; }
+    .ftext .ey::before { background: var(--yellow); }
+    .ftext h2 { font-family: var(--Fd); font-size: clamp(2.4rem,4vw,4.2rem); font-weight: 900; color: #fff; letter-spacing: -.03em; line-height: 1.04; margin-bottom: 20px; }
+    .ftext h2 em { font-style: italic; color: var(--yellow); }
+    .ftext p { font-size: .95rem; color: rgba(255,255,255,.6); line-height: 1.82; margin-bottom: 32px; }
+    .fprice { display: flex; align-items: baseline; gap: 10px; margin-bottom: 36px; }
+    .fprice-n { font-family: var(--Fd); font-size: 3.2rem; font-weight: 900; color: var(--yellow); }
+    .fprice-l { font-size: .8rem; color: rgba(255,255,255,.45); }
+
+    /* ════════════════════════════════════════════════════
+       GALLERY
+    ════════════════════════════════════════════════════ */
+    #gallery { padding: 120px 0; background: var(--cream2); }
+    .ghd { text-align: center; margin-bottom: 56px; }
+    .ghd h2 { font-family: var(--Fd); font-size: clamp(2.2rem,4vw,3.5rem); font-weight: 900; letter-spacing: -.03em; }
+    .ghd p { color: var(--text2); margin-top: 10px; font-size: 1rem; }
+    .ghd .hand { font-family: var(--Fh); font-size: 1.5rem; color: var(--pink); display: block; margin-top: 6px; }
+
+    /* CSS masonry via columns */
+    .gmas { columns: 3; column-gap: 14px; }
+    .gitem { break-inside: avoid; margin-bottom: 14px; border-radius: 18px; overflow: hidden; position: relative; cursor: pointer; }
+    .gitem img { width: 100%; display: block; transition: transform .6s var(--ease); }
+    .gitem:hover img { transform: scale(1.06); }
+    .gov {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,23,48,.65), transparent 55%);
+      opacity: 0; transition: opacity .3s;
+      display: flex; align-items: flex-end; padding: 18px;
+    }
+    .gitem:hover .gov { opacity: 1; }
+    .glbl { font-family: var(--Fd); font-size: 1.05rem; font-weight: 700; color: #fff; transform: translateY(6px); transition: transform .3s var(--ease); }
+    .gitem:hover .glbl { transform: none; }
+
+    /* IG strip */
+    .igstrip {
+      margin-top: 48px; text-align: center;
+      padding: 56px var(--pad); background: var(--navy); border-radius: 24px;
+    }
+    .igstrip p { font-size: .88rem; color: rgba(255,255,255,.5); margin-bottom: 12px; }
+    .igstrip h3 { font-family: var(--Fd); font-size: 2.2rem; font-weight: 900; color: #fff; margin-bottom: 28px; letter-spacing: -.02em; }
+    .igstrip h3 em { font-style: italic; color: var(--yellow); }
+    .igbtn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+      color: #fff; padding: 15px 32px; border-radius: 100px;
+      font-weight: 700; font-size: .9rem;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .igbtn:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(220,39,67,.4); }
+
+    /* ════════════════════════════════════════════════════
+       REVIEWS
+    ════════════════════════════════════════════════════ */
+    #reviews { padding: 120px 0; background: var(--cream); }
+    .rvhd { text-align: center; margin-bottom: 60px; }
+    .rvhd h2 { font-family: var(--Fd); font-size: clamp(2rem,4vw,3.2rem); font-weight: 900; letter-spacing: -.03em; }
+    .rvgrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .rvcard {
+      background: #fff; padding: 36px 30px; border-radius: 22px;
+      border: 1px solid var(--border); box-shadow: 0 4px 20px rgba(26,23,48,.05);
+      position: relative; overflow: hidden;
+      transition: transform .3s var(--ease), box-shadow .3s, border-color .3s;
+    }
+    .rvcard:hover { transform: translateY(-6px); box-shadow: 0 20px 44px rgba(26,23,48,.1); border-color: var(--yellow); }
+    .rvcard::before {
+      content: '\201C'; position: absolute; top: -10px; right: 18px;
+      font-family: var(--Fd); font-size: 8rem; font-weight: 900;
+      color: rgba(255,201,38,.12); line-height: 1; pointer-events: none;
+    }
+    .rvstars { color: var(--yellow); letter-spacing: 2px; font-size: .88rem; margin-bottom: 16px; }
+    .rvtxt { font-size: .92rem; color: var(--text2); line-height: 1.78; margin-bottom: 22px; }
+    .rvauth { display: flex; align-items: center; gap: 12px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .rvav { width: 42px; height: 42px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: var(--yellow3); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    .rvnm { font-size: .85rem; font-weight: 700; color: var(--navy); }
+    .rvloc { font-size: .72rem; color: var(--text3); margin-top: 1px; }
+
+    /* ════════════════════════════════════════════════════
+       VISIT
+    ════════════════════════════════════════════════════ */
+    #visit { padding: 120px 0; background: var(--cream2); }
+    .vhd { text-align: center; margin-bottom: 60px; }
+    .vhd h2 { font-family: var(--Fd); font-size: clamp(2.2rem,4vw,3.4rem); font-weight: 900; letter-spacing: -.03em; }
+    .vgrid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 36px; align-items: start; }
+    .vcard { background: #fff; border-radius: 24px; padding: 40px 36px; border: 1px solid var(--border); box-shadow: 0 4px 20px rgba(26,23,48,.05); }
+    .vcard h3 { font-family: var(--Fd); font-size: 1.6rem; font-weight: 900; letter-spacing: -.02em; margin-bottom: 24px; }
+    .hrow { display: flex; justify-content: space-between; align-items: center; padding: 13px 0; border-bottom: 1px dotted rgba(26,23,48,.1); }
+    .hrow:last-of-type { border: none; }
+    .hday { font-size: .88rem; font-weight: 600; color: var(--text2); }
+    .htm { font-family: var(--Fd); font-size: 1.05rem; font-weight: 700; color: var(--navy); background: var(--yellow3); padding: 4px 14px; border-radius: 100px; }
+    .adrbox { margin-top: 28px; padding: 18px 20px; background: var(--pink3); border-radius: 16px; display: flex; align-items: flex-start; gap: 14px; }
+    .adrico { font-size: 1.3rem; flex-shrink: 0; }
+    .adrtx h4 { font-size: .9rem; font-weight: 700; color: var(--navy); }
+    .adrtx p { font-size: .8rem; color: var(--text2); margin-top: 3px; line-height: 1.5; }
+    .vbtns { display: flex; gap: 12px; margin-top: 24px; }
+    .vbtns .btn { flex: 1; justify-content: center; padding: 13px 16px; font-size: .82rem; }
+    .mfrm { border-radius: 24px; overflow: hidden; height: 420px; border: 1px solid var(--border); box-shadow: 0 4px 24px rgba(26,23,48,.08); }
+    .mfrm iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    /* ════════════════════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════════════════════ */
+    footer { background: var(--navy); padding: 64px 0 32px; border-top: 3px solid var(--yellow); }
+    .ftop { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 52px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.07); margin-bottom: 28px; }
+    .flogo { font-family: var(--Fd); font-size: 1.8rem; font-weight: 900; color: #fff; letter-spacing: -.02em; margin-bottom: 14px; }
+    .flogo em { font-style: italic; color: var(--yellow); }
+    .ftag { font-size: .84rem; color: rgba(255,255,255,.45); line-height: 1.7; max-width: 30ch; margin-bottom: 22px; }
+    .fsoc { display: flex; gap: 10px; }
+    .fsocbtn { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.08); color: rgba(255,255,255,.65); display: flex; align-items: center; justify-content: center; font-size: .95rem; transition: background .2s, color .2s, transform .2s; }
+    .fsocbtn:hover { background: var(--yellow); color: var(--navy); transform: translateY(-3px); }
+    .fch { font-size: .63rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--yellow); margin-bottom: 14px; }
+    .flinks { display: flex; flex-direction: column; gap: 10px; }
+    .flinks a { font-size: .84rem; color: rgba(255,255,255,.45); transition: color .2s; }
+    .flinks a:hover { color: #fff; }
+    .fbtm { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .fcopy { font-size: .74rem; color: rgba(255,255,255,.3); }
+    .fcred { font-family: var(--Fh); font-size: 1rem; color: rgba(255,255,255,.3); }
+
+    /* ════════════════════════════════════════════════════
+       FLOATING DIRECTIONS CTA
+    ════════════════════════════════════════════════════ */
+    .visitfab {
+      position: fixed; bottom: 28px; right: 28px; z-index: 700;
+      display: flex; align-items: center; gap: 10px;
+      background: var(--navy); color: #fff; border-radius: 100px;
+      padding: 14px 20px;
+      box-shadow: 0 8px 28px rgba(26,23,48,.25);
+      font-size: .82rem; font-weight: 700;
+      transition: transform .25s var(--ease), box-shadow .25s, background .2s;
+    }
+    .visitfab:hover { background: var(--pink); transform: translateY(-4px); box-shadow: 0 14px 36px rgba(255,61,107,.32); }
+
+    /* ════════════════════════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════════════════════════ */
+    @media(max-width:1024px) {
+      .hgrid { grid-template-columns: 1fr; min-height: auto; }
+      .hr { display: none; }
+      .hl { padding: 80px 0 60px; }
+      .sgrid { grid-template-columns: 1fr 1fr; }
+      .stgrid { grid-template-columns: 1fr; gap: 40px; }
+      .stimg { max-width: 480px; }
+      .wgrid { grid-template-columns: 1fr 1fr; }
+      .mgrid { grid-template-columns: 1fr 1fr; }
+      .fwrap { grid-template-columns: 1fr; }
+      .fimg::after { display: none; }
+      .ftext { padding: 60px var(--pad); }
+      .gmas { columns: 2; }
+      .vgrid { grid-template-columns: 1fr; }
+      .mfrm { height: 320px; }
+      .ftop { grid-template-columns: 1fr 1fr; }
+    }
+    @media(max-width:860px) {
+      .navl, .ni > .btn { display: none; }
+      .ham { display: flex; }
+      .mnav { display: block; }
+    }
+    @media(max-width:700px) {
+      #story,#menu,#gallery,#reviews,#visit { padding: 80px 0; }
+      #why { padding: 88px 0; clip-path: none; margin-block: 0; }
+      .mhdr { grid-template-columns: 1fr; gap: 16px; }
+      .mgrid { grid-template-columns: 1fr; }
+      .rvgrid { grid-template-columns: 1fr; }
+      .wgrid { grid-template-columns: 1fr; }
+      .hbtns { flex-direction: column; align-items: flex-start; }
+      .hbtns .btn { width: 100%; justify-content: center; }
+      .ftop { grid-template-columns: 1fr; gap: 28px; }
+      .fbtm { flex-direction: column; text-align: center; }
+      body { padding-bottom: 84px; }
+    }
+    @media(max-width:480px) {
+      .hl { padding: 64px 0 48px; }
+      h1.hh { font-size: clamp(3.2rem,18vw,4rem); }
+      .hkicker { white-space: normal; }
+      .sgrid { grid-template-columns: 1fr; }
+      .gmas { columns: 1; }
+      .vbtns { flex-direction: column; }
+      .igstrip h3 { font-size: 1.7rem; line-height: 1.15; }
+      .mfoot { align-items: flex-start; flex-direction: column; gap: 14px; }
+      .visitfab { left: 20px; right: 20px; bottom: 18px; justify-content: center; }
+    }
+    @media(prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+      .sr { opacity: 1; transform: none; }
+      #hero.loaded .hframe img,
+      .mcard:hover .mimg img,
+      .gitem:hover img { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ════════════════════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════════════════════ -->
+  <header id="nav" role="banner">
+    <div class="wrap">
+      <div class="ni">
+
+        <a href="#hero" class="nl" aria-label="Why So Cerious home">
+          🥣 Why So <span class="cs">C</span>erious?
+        </a>
+
+        <nav class="navl" aria-label="Main navigation">
+          <a href="#story">Our Story</a>
+          <a href="#menu">Menu</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#visit">Find Us</a>
+        </nav>
+
+        <a href="#visit" class="btn btn-yw" aria-label="Visit our location">📍 Visit Us</a>
+
+        <button class="ham" id="ham" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mnav">
+          <span></span><span></span><span></span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <nav class="mnav" id="mnav" aria-hidden="true" aria-label="Mobile navigation" inert>
+    <div class="wrap">
+      <a href="#story">Our Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Find Us</a>
+      <a href="#visit" class="btn btn-yw btn-lg">📍 263 Long Street, Cape Town</a>
+    </div>
+  </nav>
+
+  <main id="main" tabindex="-1">
+
+  <!-- ════════════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════════════ -->
+  <section id="hero" aria-label="Welcome to Why So Cerious?">
+    <div class="wrap">
+      <div class="hgrid">
+
+        <!-- Text -->
+        <div class="hl">
+          <div class="hkicker">
+            <span class="dot" aria-hidden="true"></span>
+            Cape Town's First Cereal Café
+          </div>
+
+          <h1 class="hh">
+            Why So<br>
+            <em><span class="cs">C</span>erious</em><span class="qm">?</span>
+          </h1>
+
+          <p class="hsub">
+            Where breakfast becomes an adventure. 30+ imported cereals, house-baked treats,
+            the famous <strong>Ice Cream Burger</strong> — and Manaka Coffee to tie it together.
+          </p>
+
+          <div class="hbtns">
+            <a href="#menu" class="btn btn-pk btn-lg">
+              Explore the Menu
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#visit" class="btn btn-ol btn-lg">📍 263 Long Street</a>
+          </div>
+
+          <div class="hnote">
+            <span class="hal">🌙 100% Halaal</span>
+            <span aria-hidden="true">·</span>
+            <span>By the Bodhania family</span>
+            <span aria-hidden="true">·</span>
+            <span>Since Dec 2024</span>
+          </div>
+        </div>
+
+        <!-- Image panel (desktop) -->
+        <div class="hr" aria-hidden="true">
+          <div class="hframe">
+            <img
+              src="https://images.unsplash.com/photo-1517427677506-ade074eb1432?w=900&h=1100&auto=format&fit=crop&q=80"
+              alt="Colourful cereal bowl"
+              width="900" height="1100"
+              loading="eager"
+              fetchpriority="high">
+          </div>
+
+          <div class="hbadge hb1">
+            <p class="hb-lbl">Opening Hours</p>
+            <p class="hb-val">8am – 11pm</p>
+            <p class="hb-sub">Open Every Day</p>
+          </div>
+
+          <div class="hbadge hb2">
+            <p class="hb-lbl">Our Selection</p>
+            <p class="hb-val">30+ Cereals</p>
+            <p class="hb-sub">Imported Worldwide</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       TICKER
+  ════════════════════════════════════════════════ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ttrack">
+      <span class="titem">Cape Town's First Cereal Café <span class="tstar">✦</span></span>
+      <span class="titem">30+ Imported Cereals <span class="tstar">✦</span></span>
+      <span class="titem">100% Halaal Certified <span class="tstar">✦</span></span>
+      <span class="titem">263 Long Street Cape Town <span class="tstar">✦</span></span>
+      <span class="titem">Open Daily 8am–11pm <span class="tstar">✦</span></span>
+      <span class="titem">Ice Cream Burger <span class="tstar">✦</span></span>
+      <span class="titem">Build Your Perfect Bowl <span class="tstar">✦</span></span>
+      <span class="titem">Manaka Premium Coffee <span class="tstar">✦</span></span>
+      <span class="titem">Cape Town's First Cereal Café <span class="tstar">✦</span></span>
+      <span class="titem">30+ Imported Cereals <span class="tstar">✦</span></span>
+      <span class="titem">100% Halaal Certified <span class="tstar">✦</span></span>
+      <span class="titem">263 Long Street Cape Town <span class="tstar">✦</span></span>
+      <span class="titem">Open Daily 8am–11pm <span class="tstar">✦</span></span>
+      <span class="titem">Ice Cream Burger <span class="tstar">✦</span></span>
+      <span class="titem">Build Your Perfect Bowl <span class="tstar">✦</span></span>
+      <span class="titem">Manaka Premium Coffee <span class="tstar">✦</span></span>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════
+       STATS
+  ════════════════════════════════════════════════ -->
+  <section id="stats" aria-label="Key facts about Why So Cerious?">
+    <div class="wrap">
+      <div class="sgrid sr" role="list">
+        <div class="sitem" role="listitem">
+          <div class="sn"><span class="count" data-t="30">0</span><span class="suf">+</span></div>
+          <p class="sl">Imported Cereals</p>
+        </div>
+        <div class="sitem" role="listitem">
+          <div class="sn">R<span class="count" data-t="45">0</span></div>
+          <p class="sl">Starting Price</p>
+        </div>
+        <div class="sitem" role="listitem">
+          <div class="sn"><span class="count" data-t="8">0</span><span class="suf">am</span></div>
+          <p class="sl">Opens Every Day</p>
+        </div>
+        <div class="sitem" role="listitem">
+          <div class="sn"><span class="count" data-t="100">0</span><span class="suf">%</span></div>
+          <p class="sl">Halaal Certified</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       STORY
+  ════════════════════════════════════════════════ -->
+  <section id="story" aria-labelledby="story-h">
+    <div class="wrap">
+      <div class="stgrid">
+
+        <div class="stimg sr">
+          <img
+            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=700&h=860&auto=format&fit=crop&q=80"
+            alt="Cosy café interior on Long Street"
+            width="700" height="860" loading="lazy">
+          <div class="ststicker" aria-hidden="true">
+            <big>❤️</big>
+            <span>Family<br>Made</span>
+          </div>
+        </div>
+
+        <div class="sttext sr">
+          <p class="ey">Our Story</p>
+          <h2 id="story-h">
+            From a family dream<br>to <span class="cs">Cape Town's</span><br>favourite bowl.
+          </h2>
+          <p><strong>Shaakira, Nabeel (22) and Yusuf (17) Bodhania</strong> turned a shared dream into reality in December 2024. Inspired by the colourful cereal cafés they discovered while travelling through Europe, the family set out to bring that same magic to Long Street.</p>
+          <p>With 30+ imported cereals sourced from around the world, house-baked pastries, and the now-iconic <strong>Ice Cream Burger</strong>, Why So Cerious? has quickly become Cape Town's most talked-about breakfast destination.</p>
+          <p>The name? A playful nod to the Joker's famous line — but far more than that, a <strong>deeply personal tribute</strong> from Shaakira to her late daughter. The "C" stands for cereal, yes. But mostly, it stands for love.</p>
+          <div class="stquote">
+            <p>"We wanted every guest to feel like a kid at breakfast again — but make it beautiful."</p>
+            <cite>— Shaakira Bodhania, Founder</cite>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       WHY DIFFERENT
+  ════════════════════════════════════════════════ -->
+  <section id="why" aria-labelledby="why-h">
+    <div class="wrap">
+      <h2 class="whyh sr" id="why-h">What makes us <em>different</em></h2>
+      <div class="wgrid" role="list">
+
+        <div class="wcard sr" role="listitem">
+          <div class="wico" aria-hidden="true">🥣</div>
+          <h3>30+ Imported Cereals</h3>
+          <p>Sourced from across Europe and beyond. Rare flavours and beloved classics — your childhood nostalgia lives here.</p>
+        </div>
+
+        <div class="wcard sr" role="listitem">
+          <div class="wico" aria-hidden="true">🎨</div>
+          <h3>Build Your Own Bowl</h3>
+          <p>Mix, match, and customise your perfect bowl with toppings, milks, and fresh additions. Every bowl is completely yours.</p>
+        </div>
+
+        <div class="wcard sr" role="listitem">
+          <div class="wico" aria-hidden="true">🌙</div>
+          <h3>100% Halaal</h3>
+          <p>Every item on our menu is fully Halaal certified. Family, faith, and flavour — all in one beautiful place.</p>
+        </div>
+
+        <div class="wcard sr" role="listitem">
+          <div class="wico" aria-hidden="true">🌅</div>
+          <h3>Open 8am – 11pm</h3>
+          <p>Morning cereal with the sunrise or a late-night treat? We're here for all of it, every single day of the week.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       MENU
+  ════════════════════════════════════════════════ -->
+  <section id="menu" aria-labelledby="menu-h">
+    <div class="wrap">
+
+      <div class="mhdr">
+        <div>
+          <p class="ey sr">Signature Menu</p>
+          <h2 class="sr" id="menu-h">Food worth being<br><em style="font-style:italic;color:var(--pink)">cerious</em> about.</h2>
+        </div>
+        <p class="lead sr">From sunrise bowls to late-night indulgences — there's something for every craving. All 100% Halaal, all the time.</p>
+      </div>
+
+      <div class="mgrid" role="list">
+
+        <!-- Ice Cream Burger — STAR -->
+        <article class="mcard star sr" role="listitem">
+          <div class="mimg">
+            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&h=450&auto=format&fit=crop&q=80" alt="Ice Cream Burger" loading="lazy" width="600" height="450">
+            <div class="mimg-ov" aria-hidden="true"></div>
+          </div>
+          <div class="mbody">
+            <p class="mcat">Signature Creation</p>
+            <h3 class="mname">Ice Cream Burger</h3>
+            <p class="mdesc">Toasted brioche bun, premium ice cream, cereal crunch & house-made sauce. Cape Town's most Instagrammed dessert — and our greatest creation.</p>
+            <div class="mfoot">
+              <span class="mprice">R75</span>
+              <a href="#visit" class="btn btn-pk" style="padding:9px 18px;font-size:.76rem;">Order In-Store</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Build Your Bowl -->
+        <article class="mcard sr" role="listitem">
+          <div class="mimg">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&h=450&auto=format&fit=crop&q=80" alt="Cereal Bowl" loading="lazy" width="600" height="450">
+            <div class="mimg-ov" aria-hidden="true"></div>
+          </div>
+          <div class="mbody">
+            <p class="mcat">Build Your Own</p>
+            <h3 class="mname">Your Bowl</h3>
+            <p class="mdesc">Pick from 30+ cereals, choose your milk, add toppings. Completely yours, from first crunch to last creamy sip.</p>
+            <div class="mfoot"><span class="mprice">From R45</span></div>
+          </div>
+        </article>
+
+        <!-- Soft Serve -->
+        <article class="mcard sr" role="listitem">
+          <div class="mimg">
+            <img src="https://images.unsplash.com/photo-1576506295286-5cda18df43e7?w=600&h=450&auto=format&fit=crop&q=80" alt="Cereal Soft Serve Ice Cream" loading="lazy" width="600" height="450">
+            <div class="mimg-ov" aria-hidden="true"></div>
+          </div>
+          <div class="mbody">
+            <p class="mcat">Desserts</p>
+            <h3 class="mname">Cereal Soft Serve</h3>
+            <p class="mdesc">Silky soft serve swirled with your favourite cereal crunch. The perfect mix of creamy and crunchy in every single bite.</p>
+            <div class="mfoot"><span class="mprice">R60</span></div>
+          </div>
+        </article>
+
+        <!-- Milkshake -->
+        <article class="mcard sr" role="listitem">
+          <div class="mimg">
+            <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&h=450&auto=format&fit=crop&q=80" alt="Thick Cereal Milkshake" loading="lazy" width="600" height="450">
+            <div class="mimg-ov" aria-hidden="true"></div>
+          </div>
+          <div class="mbody">
+            <p class="mcat">Drinks</p>
+            <h3 class="mname">Cereal Milkshake</h3>
+            <p class="mdesc">Thick, blended, nostalgic. Your favourite childhood cereal in shake form — better than you ever remembered it.</p>
+            <div class="mfoot"><span class="mprice">R65</span></div>
+          </div>
+        </article>
+
+        <!-- Coffee -->
+        <article class="mcard sr" role="listitem">
+          <div class="mimg">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&h=450&auto=format&fit=crop&q=80" alt="Latte art Manaka Coffee" loading="lazy" width="600" height="450">
+            <div class="mimg-ov" aria-hidden="true"></div>
+          </div>
+          <div class="mbody">
+            <p class="mcat">Coffee</p>
+            <h3 class="mname">Manaka Coffee</h3>
+            <p class="mdesc">Premium roast from Johannesburg's finest roastery. Flat white, cappuccino, or black — every cup barista-crafted with care.</p>
+            <div class="mfoot"><span class="mprice">From R35</span></div>
+          </div>
+        </article>
+
+        <!-- Pastries -->
+        <article class="mcard sr" role="listitem">
+          <div class="mimg">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&h=450&auto=format&fit=crop&q=80" alt="Fresh house-baked pastries" loading="lazy" width="600" height="450">
+            <div class="mimg-ov" aria-hidden="true"></div>
+          </div>
+          <div class="mbody">
+            <p class="mcat">Baked Fresh Daily</p>
+            <h3 class="mname">House Pastries</h3>
+            <p class="mdesc">Baked in-house every morning. Croissants, muffins, cakes and more — the perfect pairing for any bowl or coffee.</p>
+            <div class="mfoot"><span class="mprice">R40–R80</span></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       FEATURE — Ice Cream Burger
+  ════════════════════════════════════════════════ -->
+  <section id="feature" aria-label="Ice Cream Burger feature">
+    <div class="fwrap">
+      <div class="fimg">
+        <img
+          src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=900&h=700&auto=format&fit=crop&q=80"
+          alt="The famous Ice Cream Burger"
+          loading="lazy" width="900" height="700">
+      </div>
+      <div class="ftext">
+        <p class="ey sr">The Icon</p>
+        <h2 class="sr">Cape Town's most<br><em>talked-about</em><br>dessert.</h2>
+        <p class="sr">Warm toasted brioche. Premium ice cream. A cereal crunch coating that shatters perfectly with every bite. The Ice Cream Burger isn't just food — it's a moment worth photographing and sharing with the world.</p>
+        <div class="fprice sr">
+          <span class="fprice-n">R75</span>
+          <span class="fprice-l">per burger</span>
+        </div>
+        <a href="#visit" class="btn btn-yw btn-lg sr">
+          Come Try It
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       GALLERY
+  ════════════════════════════════════════════════ -->
+  <section id="gallery" aria-labelledby="gallery-h">
+    <div class="wrap">
+
+      <div class="ghd sr">
+        <p class="ey" style="justify-content:center">Gallery</p>
+        <h2 id="gallery-h">Every bowl is a<br>photo opportunity.</h2>
+        <p>Our café was designed to be experienced and shared. Tag us and you might end up on our wall.</p>
+        <span class="hand">@whysocerious_cafe 📸</span>
+      </div>
+
+      <div class="gmas" role="list">
+
+        <div class="gitem sr" role="listitem">
+          <img src="https://images.unsplash.com/photo-1517427677506-ade074eb1432?w=500&auto=format&fit=crop&q=75" alt="Colourful cereal selection" loading="lazy" width="500" height="600">
+          <div class="gov" aria-hidden="true"><p class="glbl">The Cereals</p></div>
+        </div>
+
+        <div class="gitem sr" role="listitem">
+          <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500&auto=format&fit=crop&q=75" alt="Ice cream dessert" loading="lazy" width="500" height="400">
+          <div class="gov" aria-hidden="true"><p class="glbl">Ice Cream Burger</p></div>
+        </div>
+
+        <div class="gitem sr" role="listitem">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500&auto=format&fit=crop&q=75" alt="Fresh pastries" loading="lazy" width="500" height="500">
+          <div class="gov" aria-hidden="true"><p class="glbl">House Pastries</p></div>
+        </div>
+
+        <div class="gitem sr" role="listitem">
+          <img src="https://images.unsplash.com/photo-1576506295286-5cda18df43e7?w=500&auto=format&fit=crop&q=75" alt="Soft serve ice cream" loading="lazy" width="500" height="380">
+          <div class="gov" aria-hidden="true"><p class="glbl">Cereal Soft Serve</p></div>
+        </div>
+
+        <div class="gitem sr" role="listitem">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&auto=format&fit=crop&q=75" alt="Artisan coffee" loading="lazy" width="500" height="500">
+          <div class="gov" aria-hidden="true"><p class="glbl">Manaka Coffee</p></div>
+        </div>
+
+        <div class="gitem sr" role="listitem">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=500&auto=format&fit=crop&q=75" alt="Cosy café atmosphere" loading="lazy" width="500" height="440">
+          <div class="gov" aria-hidden="true"><p class="glbl">The Vibes</p></div>
+        </div>
+
+      </div>
+
+      <!-- Instagram CTA -->
+      <div class="igstrip sr">
+        <p>Join our growing Cape Town community</p>
+        <h3>Follow the <em>@whysocerious_cafe</em> story</h3>
+        <a href="https://www.instagram.com/whysocerious_cafe/" target="_blank" rel="noopener noreferrer" class="igbtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          Follow on Instagram
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       REVIEWS
+  ════════════════════════════════════════════════ -->
+  <section id="reviews" aria-labelledby="rev-h">
+    <div class="wrap">
+
+      <div class="rvhd sr">
+        <p class="ey" style="justify-content:center">Happy Bowls</p>
+        <h2 id="rev-h">What Cape Town is saying 🧡</h2>
+      </div>
+
+      <div class="rvgrid" role="list">
+
+        <article class="rvcard sr" role="listitem">
+          <p class="rvstars" aria-label="5 out of 5 stars">★★★★★</p>
+          <p class="rvtxt">"The Ice Cream Burger changed my life. Genuinely. I've been back four times in two weeks. 263 Long Street is now a permanent fixture in my Saturday plans."</p>
+          <div class="rvauth">
+            <div class="rvav" aria-hidden="true">🧕</div>
+            <div><p class="rvnm">Nadia K.</p><p class="rvloc">Cape Town · Google Review</p></div>
+          </div>
+        </article>
+
+        <article class="rvcard sr" role="listitem">
+          <p class="rvstars" aria-label="5 out of 5 stars">★★★★★</p>
+          <p class="rvtxt">"First cereal café I've ever been to and it absolutely exceeded every expectation. The variety is insane. The staff is so warm. Flew in from Joburg — this was my first stop."</p>
+          <div class="rvauth">
+            <div class="rvav" aria-hidden="true">👦</div>
+            <div><p class="rvnm">Amir S.</p><p class="rvloc">Johannesburg · TripAdvisor</p></div>
+          </div>
+        </article>
+
+        <article class="rvcard sr" role="listitem">
+          <p class="rvstars" aria-label="5 out of 5 stars">★★★★★</p>
+          <p class="rvtxt">"Perfect for the whole family. My kids were absolutely in heaven and so were we. The Halaal certification means we can relax and fully enjoy. We'll definitely be back!"</p>
+          <div class="rvauth">
+            <div class="rvav" aria-hidden="true">👩</div>
+            <div><p class="rvnm">Lisa M.</p><p class="rvloc">Cape Town · Google Review</p></div>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       VISIT US
+  ════════════════════════════════════════════════ -->
+  <section id="visit" aria-labelledby="visit-h">
+    <div class="wrap">
+
+      <div class="vhd sr">
+        <p class="ey" style="justify-content:center">Find Us</p>
+        <h2 id="visit-h">We're on Long Street.<br>You know where to go.</h2>
+      </div>
+
+      <div class="vgrid">
+
+        <!-- Hours card -->
+        <div class="vcard sr">
+          <h3>⏰ Opening Hours</h3>
+
+          <div class="hrow"><span class="hday">Monday</span><span class="htm">8:00 – 23:00</span></div>
+          <div class="hrow"><span class="hday">Tuesday</span><span class="htm">8:00 – 23:00</span></div>
+          <div class="hrow"><span class="hday">Wednesday</span><span class="htm">8:00 – 23:00</span></div>
+          <div class="hrow"><span class="hday">Thursday</span><span class="htm">8:00 – 23:00</span></div>
+          <div class="hrow"><span class="hday">Friday</span><span class="htm">8:00 – 23:00</span></div>
+          <div class="hrow"><span class="hday">Saturday</span><span class="htm">8:00 – 23:00</span></div>
+          <div class="hrow"><span class="hday">Sunday</span><span class="htm">8:00 – 23:00</span></div>
+
+          <div class="adrbox">
+            <span class="adrico">📍</span>
+            <div class="adrtx">
+              <h4>263 Long Street</h4>
+              <p>Cape Town City Bowl, 8001<br>Western Cape, South Africa</p>
+            </div>
+          </div>
+
+          <div class="vbtns">
+            <a href="https://maps.google.com?q=263+Long+Street+Cape+Town" target="_blank" rel="noopener" class="btn btn-pk">Get Directions</a>
+            <a href="https://www.instagram.com/whysocerious_cafe/" target="_blank" rel="noopener" class="btn btn-ol">Instagram</a>
+          </div>
+        </div>
+
+        <!-- Real Google Maps embed -->
+        <div class="mfrm sr" aria-label="Map showing Why So Cerious? at 263 Long Street, Cape Town">
+          <iframe
+            src="https://maps.google.com/maps?q=263+Long+Street,+Cape+Town,+South+Africa&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            title="Why So Cerious? — 263 Long Street, Cape Town"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ════════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════════ -->
+  <footer role="contentinfo">
+    <div class="wrap">
+      <div class="ftop">
+
+        <div>
+          <p class="flogo">Why So <em>Cerious</em>?</p>
+          <p class="ftag">Cape Town's first cereal café — 30+ imported cereals, the iconic Ice Cream Burger, and Manaka Coffee. All 100% Halaal. By the Bodhania family with love. 🥣</p>
+          <div class="fsoc" aria-label="Social and visit links">
+            <a href="https://www.instagram.com/whysocerious_cafe/" class="fsocbtn" aria-label="Instagram" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://maps.google.com?q=263+Long+Street+Cape+Town" class="fsocbtn" aria-label="Google Maps" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <p class="fch">Menu</p>
+          <nav class="flinks" aria-label="Menu links">
+            <a href="#menu">Ice Cream Burger</a>
+            <a href="#menu">Build Your Bowl</a>
+            <a href="#menu">Soft Serve</a>
+            <a href="#menu">Milkshakes</a>
+            <a href="#menu">Manaka Coffee</a>
+          </nav>
+        </div>
+
+        <div>
+          <p class="fch">Visit</p>
+          <nav class="flinks" aria-label="Visit links">
+            <a href="#story">Our Story</a>
+            <a href="#visit">263 Long Street</a>
+            <a href="#visit">Opening Hours</a>
+            <a href="https://www.instagram.com/whysocerious_cafe/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://maps.google.com?q=263+Long+Street+Cape+Town" target="_blank" rel="noopener">Get Directions</a>
+          </nav>
+        </div>
+
+      </div>
+
+      <div class="fbtm">
+        <p class="fcopy">© 2026 Why So Cerious? — The Bodhania Family · Cape Town, South Africa 🇿🇦</p>
+        <p class="fcred">Made with 🥣 & ❤️ in Cape Town</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating directions CTA -->
+  <a href="https://maps.google.com?q=263+Long+Street+Cape+Town"
+     class="visitfab"
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Get directions to Why So Cerious?">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+    Get Directions
+  </a>
+
+  <script>
+    'use strict';
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ── Hero image animation ───────────────────────────── */
+    const hero = document.getElementById('hero');
+    if (hero && !reduceMotion) hero.classList.add('loaded');
+
+    /* ── Sticky nav ─────────────────────────────────────── */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('stuck', window.scrollY > 55);
+    }, { passive: true });
+
+    /* ── Mobile menu ────────────────────────────────────── */
+    const ham  = document.getElementById('ham');
+    const mnav = document.getElementById('mnav');
+    const mnavLinks = [...mnav.querySelectorAll('a')];
+    const desktopNav = window.matchMedia('(min-width: 861px)');
+
+    function setMobileMenu(on) {
+      ham.classList.toggle('on', on);
+      ham.setAttribute('aria-expanded', String(on));
+      mnav.classList.toggle('on', on);
+      mnav.setAttribute('aria-hidden', String(!on));
+      mnav.inert = !on;
+      mnavLinks.forEach(link => { link.tabIndex = on ? 0 : -1; });
+      document.body.classList.toggle('menu-open', on);
+    }
+
+    setMobileMenu(false);
+
+    ham.addEventListener('click', () => {
+      setMobileMenu(!mnav.classList.contains('on'));
+    });
+
+    mnavLinks.forEach(a => {
+      a.addEventListener('click', () => setMobileMenu(false));
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && mnav.classList.contains('on')) {
+        setMobileMenu(false);
+        ham.focus();
+      }
+    });
+
+    const closeMenuOnDesktop = e => {
+      if (e.matches) setMobileMenu(false);
+    };
+    if (typeof desktopNav.addEventListener === 'function') {
+      desktopNav.addEventListener('change', closeMenuOnDesktop);
+    } else {
+      desktopNav.addListener(closeMenuOnDesktop);
+    }
+
+    /* ── Scroll reveal ──────────────────────────────────── */
+    const srEls = document.querySelectorAll('.sr');
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      srEls.forEach(el => el.classList.add('in'));
+    } else {
+      const srIO  = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const parent = entry.target.parentElement;
+          const sibs = parent ? [...parent.querySelectorAll('.sr:not(.in)')] : [];
+          const idx = Math.max(sibs.indexOf(entry.target), 0);
+          entry.target.style.transitionDelay = `${idx * 0.065}s`;
+          entry.target.classList.add('in');
+          srIO.unobserve(entry.target);
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -44px 0px' });
+      srEls.forEach(el => srIO.observe(el));
+    }
+
+    /* ── Animated counters ──────────────────────────────── */
+    function runCount(el) {
+      const t = parseInt(el.dataset.t, 10);
+      if (Number.isNaN(t)) return;
+      const dur = 1500;
+      const s = performance.now();
+      const ease = p => 1 - Math.pow(1 - p, 3);
+      (function step(now) {
+        const p = Math.min((now - s) / dur, 1);
+        el.textContent = Math.floor(ease(p) * t);
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = t;
+      })(s);
+    }
+
+    const countEls = document.querySelectorAll('.count');
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      countEls.forEach(el => {
+        const t = parseInt(el.dataset.t, 10);
+        if (!Number.isNaN(t)) el.textContent = t;
+      });
+    } else {
+      const cIO = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (!e.isIntersecting) return;
+          runCount(e.target);
+          cIO.unobserve(e.target);
+        });
+      }, { threshold: 0.5 });
+      countEls.forEach(el => cIO.observe(el));
+    }
+  </script>
+
+</body>
+</html>
